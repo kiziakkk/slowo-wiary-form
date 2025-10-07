@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Анкета — Słowo Wiary Katowice</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      width: 100%;
+      height: 300px;
+      background-image: url("images/IMG_1076.PNG");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background-color: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+  <header></header>
+
+  <div class="container">
+    <h1>Анкета на реєстрацію</h1>
+
+    <form id="contactForm">
+      <label>1. Ім’я та прізвище:</label>
+      <input type="text" name="name" required>
+
+      <label>2. Місто:</label>
+      <input type="text" name="city" placeholder="Наприклад: Katowice, Gliwice" required>
+
+      <label>3. Назва вашої церкви:</label>
+      <input type="text" name="church" required>
+
+      <label>4. Чи плануєте ночівлю на місці проведення посту?</label>
+      <select name="stay" required>
+        <option value="">-- Виберіть варіант --</option>
+        <option value="Так">Так</option>
+        <option value="Ні">Ні</option>
+      </select>
+
+      <label>5. Чи будете з чоловіком / дружиною?</label>
+      <select name="partner" required>
+        <option value="">-- Виберіть варіант --</option>
+        <option value="Ні">Ні</option>
+        <option value="Так">Так</option>
+      </select>
+
+      <label>6. Вкажіть ваш номер телефону:</label>
+      <input type="text" name="phone" required>
+
+      <!-- Ставим type="button", чтобы форма не отправлялась сама -->
+      <button type="button" id="sendButton">Оплатити</button>
+    </form>
+  </div>
+
+  <script>
+    // Ініціалізація EmailJS
+    (function() {
+      emailjs.init({
+        publicKey: "0rZKQcqU08VMKclCV"
+      });
+    })();
+
+    document.getElementById("sendButton").addEventListener("click", function() {
+      const form = document.getElementById("contactForm");
+
+      // Проверка заполнения
+      if (!form.reportValidity()) return;
+
+      emailjs.send("service_u2i96er", "template_tsgcfdn", {
+        name: form.name.value,
+        city: form.city.value,
+        church: form.church.value,
+        stay: form.stay.value,
+        partner: form.partner.value,
+        phone: form.phone.value
+      })
+      .then(() => {
+        window.location.href = "rekvizity.html";
+      })
+      .catch((error) => {
+        alert("Помилка при відправці: " + JSON.stringify(error));
+      });
+    });
+  </script>
+</body>
+</html>
